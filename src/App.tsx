@@ -470,23 +470,24 @@ export default function App() {
   );
 
   const handleAuthenticated = useCallback(
-    (token: string, user: AuthUserProfile, isNewSignup: boolean) => {
-      setAuthToken(token);
-      if (isNewSignup) {
-        resetAllStatsToZero();
-      }
-      updatePreferences({
-        studentName: user.name,
-        email: user.email,
-        studentClass: user.studentClass,
-        targetExamYear: user.targetExamYear,
-        examGoal: user.examGoal,
-        stream: user.stream,
-      });
-      setActiveRoute("home");
-    },
-    [resetAllStatsToZero, updatePreferences]
-  );
+  (token: string, user: AuthUserProfile, isNewSignup: boolean) => {
+    setAuthToken(token);
+    if (isNewSignup) {
+      resetAllStatsToZero();
+    }
+    updatePreferences({
+      studentName: user?.name || "Student",
+      email: user?.email || "",
+      studentClass: user?.studentClass || "11th",
+      targetExamYear: user?.targetExamYear || 2028,
+      examGoal: user?.examGoal || "JEE Main + Advanced",
+      stream: user?.stream || "PCM",
+    });
+    setActiveRoute("home");
+  },
+  [resetAllStatsToZero, updatePreferences]
+);
+
 
   const handleLogout = useCallback(() => {
     setFocusRunning(false);
